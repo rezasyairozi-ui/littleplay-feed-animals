@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8ed">
+<meta name="description" content="LittlePlay Studio — permainan belajar interaktif Feed the Animals untuk anak usia 2–3 tahun.">
+<title>LittlePlay Studio — Feed the Animals</title>
+<style>
+:root{
+  --cream:#fff8ed;--green:#8bc9a7;--green-dark:#35634d;--yellow:#ffd66b;
+  --blue:#9bd5ed;--coral:#f4a6a6;--ink:#355746;--muted:#789080;--white:#fff;
+  --line:#e9eadc;--shadow:0 14px 30px rgba(75,88,65,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:
+ radial-gradient(circle at 12% 8%,rgba(255,214,107,.18),transparent 23%),
+ radial-gradient(circle at 90% 18%,rgba(155,213,237,.22),transparent 24%),
+ var(--cream);color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,-apple-system,sans-serif}
+button{font:inherit}.animal{appearance:none;color:inherit;font-family:inherit;cursor:pointer}
+.app{max-width:1040px;margin:auto;padding:18px 18px 30px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:clamp(20px,4vw,28px);font-weight:1000;letter-spacing:-1px}
+.brand span{color:#79b893}
+.top-right{display:flex;align-items:center;gap:8px}
+.pill,.lang-btn{border:1px solid var(--line);border-radius:999px;background:#fff;padding:9px 13px;font-size:12px;font-weight:900;color:#64806d}
+.lang-btn{cursor:pointer;box-shadow:0 3px 0 #e9eadc}
+.lang-btn:active{transform:translateY(2px);box-shadow:none}
+.hero{text-align:center;padding:22px 8px 10px}
+.hero-art{font-size:30px;letter-spacing:8px;filter:drop-shadow(0 4px 2px #b7a77b33)}
+.hero h1{font-size:clamp(29px,5vw,44px);line-height:1.08;margin:7px 0 7px;letter-spacing:-1.4px;color:#315b45}
+.hero p{margin:0;color:var(--muted);font-size:15px}
+.progress-wrap{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 18px;max-width:570px}
+.stars{font-weight:1000;white-space:nowrap}
+.progress{height:13px;background:#eee8d9;border-radius:20px;overflow:hidden;flex:1;box-shadow:inset 0 2px 3px #0000000b}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#8bc9a7,#b5df9d,#ffd66b);border-radius:20px;transition:width .4s}
+.game{background:rgba(255,255,255,.94);border:2px solid #f0eadf;border-radius:30px;padding:clamp(14px,3vw,28px);box-shadow:var(--shadow)}
+.instruction{text-align:center;font-size:16px;font-weight:950;margin:0 0 17px}
+.animals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.animal{border:2px solid #eee9de;border-radius:24px;background:linear-gradient(155deg,#fff 0%,#fffdf7 68%,#f7f3e8 100%);padding:13px 9px 12px;text-align:center;min-width:0;transition:transform .2s,border-color .2s,background .2s;position:relative;overflow:hidden;box-shadow:0 5px 0 #eae4d8,0 9px 15px #6b5a3510}
+.animal:before{content:"";position:absolute;width:120px;height:80px;left:50%;top:-42px;transform:translateX(-50%);background:#fff;border-radius:50%;filter:blur(4px);opacity:.8}
+.animal.selected-target{border-color:#8bc9a7;transform:translateY(-3px);box-shadow:0 8px 0 #c4e4d0,0 13px 18px #6b5a3515}
+.animal.done{border-color:#8bc9a7;background:linear-gradient(150deg,#f7fff8,#e8f7ed);box-shadow:0 5px 0 #c6e5d0}
+.character{height:116px;display:grid;place-items:center;position:relative;z-index:1}
+.character-orb{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;position:relative;
+ background:radial-gradient(circle at 32% 23%,#fff 0 8%,#ffffffb8 9% 16%,transparent 17%),linear-gradient(145deg,#fff8df,#f6e7c7);
+ box-shadow:inset -7px -9px 15px #bca77a26,inset 5px 6px 12px #fff,0 8px 12px #78633b24,0 3px 0 #e4d4b2}
+.animal:nth-child(2) .character-orb{background:radial-gradient(circle at 32% 23%,#fff 0 8%,#ffffffb8 9% 16%,transparent 17%),linear-gradient(145deg,#e5f7ff,#c6eafa);box-shadow:inset -7px -9px 15px #76a8bf26,inset 5px 6px 12px #fff,0 8px 12px #557e9124,0 3px 0 #b6d9e8}
+.animal:nth-child(3) .character-orb{background:radial-gradient(circle at 32% 23%,#fff 0 8%,#ffffffb8 9% 16%,transparent 17%),linear-gradient(145deg,#fff0ef,#f9d7d5);box-shadow:inset -7px -9px 15px #bd777726,inset 5px 6px 12px #fff,0 8px 12px #8d5d5d24,0 3px 0 #eac2c0}
+.face{font-size:66px;line-height:1;filter:drop-shadow(0 5px 2px #58452b20);transform:translateY(2px)}
+.animal.done .face{animation:happy .55s ease}
+.name{font-size:14px;font-weight:1000;position:relative}
+.need{font-size:12px;color:var(--muted);margin-top:4px;position:relative}
+.status{font-size:11px;color:#65a37f;font-weight:950;margin-top:7px;min-height:16px;position:relative}
+.food-title{text-align:center;margin:24px 0 11px;font-weight:1000}
+.foods{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.food{border:2px dashed #e7dfcf;background:linear-gradient(150deg,#fffdf7,#fff8e8);border-radius:19px;padding:11px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:grab;touch-action:manipulation;user-select:none;min-height:100px;transition:transform .16s,border-color .16s,opacity .16s;box-shadow:0 4px 0 #eee5d4}
+.food:active{transform:scale(.96) translateY(2px);box-shadow:none}
+.food.selected{border:2px solid #8bc9a7;background:#f0fbf3;transform:translateY(-3px);box-shadow:0 6px 0 #c9e7d3}
+.food .emoji{font-size:39px;filter:drop-shadow(0 4px 2px #78633b20)}
+.food b{font-size:12px}
+.food small{font-size:10px;color:#829588}
+.food[aria-disabled=true]{opacity:.32;cursor:default;filter:grayscale(.5);box-shadow:none}
+.toast{min-height:25px;text-align:center;font-weight:950;color:#659c79;margin-top:14px;font-size:14px}
+.bottom{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:999px;padding:12px 19px;font-weight:950;cursor:pointer;background:linear-gradient(180deg,#a8dfbd,#83c49f);color:#214c35;box-shadow:0 4px 0 #6eae8c,0 7px 12px #5d936c20;transition:transform .15s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #6eae8c}
+.btn.secondary{background:#fff;border:1px solid #e9eadc;box-shadow:0 3px 0 #e9eadc;color:#66806e}
+.hint{text-align:center;color:#829588;font-size:12px;margin:13px 0 0}
+.footer{text-align:center;color:#9aaa9c;font-size:11px;margin-top:18px}
+.overlay{position:fixed;inset:0;background:#28453599;display:none;place-items:center;padding:20px;z-index:5;backdrop-filter:blur(5px)}
+.overlay.show{display:grid}
+.modal{max-width:430px;width:100%;background:linear-gradient(145deg,#fff,#fff9eb);border:2px solid #fff;border-radius:30px;padding:28px;text-align:center;box-shadow:0 20px 70px #0003;animation:pop .35s ease}
+.modal .big{font-size:76px;filter:drop-shadow(0 5px 2px #78633b20)}
+.modal h2{margin:6px 0;color:#315b45}
+.modal p{color:var(--muted);line-height:1.5}
+.modal .reward{font-size:34px;margin:12px}
+.drop-target{outline:4px solid #8bc9a766;outline-offset:2px;transform:translateY(-3px)}
+.confetti{position:fixed;top:-20px;z-index:8;pointer-events:none;font-size:22px;animation:fall 1.8s ease-in forwards}
+@keyframes happy{0%,100%{transform:translateY(2px) rotate(0)}35%{transform:translateY(-12px) rotate(-8deg)}70%{transform:translateY(-4px) rotate(8deg)}}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
+@media(max-width:560px){
+ .app{padding:13px 10px 23px}.top{align-items:flex-start}.top-right{gap:5px}.pill{font-size:9px;padding:8px 9px}.lang-btn{font-size:11px;padding:8px 10px}
+ .hero{padding:18px 4px 8px}.hero p{font-size:13px}.animals{gap:7px}.animal{padding:9px 4px 8px;border-radius:18px}.character{height:88px}.character-orb{width:76px;height:76px}.face{font-size:51px}.animal .name{font-size:11px}.animal .need{font-size:10px}.animal .status{font-size:10px}
+ .foods{gap:7px}.food{min-height:87px;padding:8px 3px;border-radius:15px}.food .emoji{font-size:32px}.food b{font-size:11px}.food small{font-size:9px}
+ .game{border-radius:23px}.instruction{font-size:14px}.food-title{margin-top:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top">
+  <div class="brand">littleplay <span>studio</span> ✦</div>
+  <div class="top-right">
+    <span class="pill" data-i18n="age">PLAY & LEARN · 2–3 YEARS</span>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Change language">ID / EN</button>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-art">🌼 🐾 🌼</div>
+  <h1>Feed the Animals!</h1>
+  <p data-i18n="subtitle">Yuk, bantu teman-teman hewan mengisi perutnya.</p>
+</section>
+<div class="progress-wrap">
+  <span class="stars">⭐ <span id="score">0</span>/3</span>
+  <div class="progress" role="progressbar" aria-label="Game progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div class="bar" id="bar"></div></div>
+  <span class="pill" id="round">1 / 3</span>
+</div>
+<section class="game">
+  <p class="instruction" id="instruction" data-i18n="instruction">Pilih makanan, lalu berikan kepada hewan yang tepat!</p>
+  <div class="animals" id="animals">
+    <button class="animal" type="button" data-animal="lion" data-food="meat" aria-label="Leo the lion">
+      <span class="character"><span class="character-orb"><span class="face">🦁</span></span></span>
+      <span class="name" data-i18n="lionName">Leo si Singa</span>
+      <span class="need" data-i18n="lionNeed">Suka daging 🍖</span>
+      <span class="status" data-i18n="hungry">Lapar nih!</span>
+    </button>
+    <button class="animal" type="button" data-animal="monkey" data-food="banana" aria-label="Momo the monkey">
+      <span class="character"><span class="character-orb"><span class="face">🐵</span></span></span>
+      <span class="name" data-i18n="monkeyName">Momo si Monyet</span>
+      <span class="need" data-i18n="monkeyNeed">Suka pisang 🍌</span>
+      <span class="status" data-i18n="hungry">Lapar nih!</span>
+    </button>
+    <button class="animal" type="button" data-animal="rabbit" data-food="carrot" aria-label="Rara si Kelinci">
+      <span class="character"><span class="character-orb"><span class="face">🐰</span></span></span>
+      <span class="name" data-i18n="rabbitName">Rara si Kelinci</span>
+      <span class="need" data-i18n="rabbitNeed">Suka wortel 🥕</span>
+      <span class="status" data-i18n="hungry">Lapar nih!</span>
+    </button>
+  </div>
+  <div class="food-title" data-i18n="foodTitle">🥣 Pilih makanannya</div>
+  <div class="foods" id="foods">
+    <button class="food" type="button" draggable="true" data-food="banana" aria-label="Banana">
+      <span class="emoji">🍌</span><b data-i18n="banana">Pisang</b><small data-i18n="dragHint">Pilih aku!</small>
+    </button>
+    <button class="food" type="button" draggable="true" data-food="carrot" aria-label="Carrot">
+      <span class="emoji">🥕</span><b data-i18n="carrot">Wortel</b><small data-i18n="dragHint">Pilih aku!</small>
+    </button>
+    <button class="food" type="button" draggable="true" data-food="meat" aria-label="Meat">
+      <span class="emoji">🍖</span><b data-i18n="meat">Daging</b><small data-i18n="dragHint">Pilih aku!</small>
+    </button>
+  </div>
+  <div class="toast" id="toast" aria-live="polite">Sentuh makanan, lalu sentuh hewannya.</div>
+  <div class="bottom">
+    <button class="btn secondary" id="soundBtn" type="button">🔊 <span data-i18n="soundOn">Suara: aktif</span></button>
+    <button class="btn secondary" id="resetBtn" type="button">↻ <span data-i18n="reset">Ulangi</span></button>
+  </div>
+  <p class="hint" data-i18n="hint">Bisa dimainkan dengan sentuhan, klik, atau drag & drop.</p>
+</section>
+<div class="footer">LittlePlay Studio · Play • Learn • Grow</div>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="modal">
+    <div class="big">🎉</div>
+    <h2 id="winTitle">Yeay! Semua kenyang!</h2>
+    <p id="winText">Kamu berhasil membantu Leo, Momo, dan Rara. Hebat sekali!</p>
+    <div class="reward">⭐ ⭐ ⭐</div>
+    <button class="btn" id="againBtn" type="button">Main lagi</button>
+  </div>
+</div>
+<script>
+const translations={
+ id:{
+  age:"PLAY & LEARN · USIA 2–3 TAHUN",subtitle:"Yuk, bantu teman-teman hewan mengisi perutnya.",
+  instruction:"Pilih makanan, lalu berikan kepada hewan yang tepat!",lionName:"Leo si Singa",lionNeed:"Suka daging 🍖",
+  monkeyName:"Momo si Monyet",monkeyNeed:"Suka pisang 🍌",rabbitName:"Rara si Kelinci",rabbitNeed:"Suka wortel 🥕",
+  hungry:"Lapar nih!",foodTitle:"🥣 Pilih makanannya",banana:"Pisang",carrot:"Wortel",meat:"Daging",dragHint:"Pilih aku!",
+  start:"Sentuh makanan, lalu sentuh hewannya.",choose:"Sekarang pilih hewan yang cocok untuk",smart:"Pintar! {name} sudah kenyang!",
+  wrong:"Ups, belum cocok. Coba makanan yang lain ya!",chooseFood:"Pilih makanan dulu ya.",allDone:"Yeay! Semua kenyang!",
+  winText:"Kamu berhasil membantu Leo, Momo, dan Rara. Hebat sekali!",again:"Main lagi",soundOn:"Suara: aktif",soundOff:"Suara: mati",
+  reset:"Ulangi",hint:"Bisa dimainkan dengan sentuhan, klik, atau drag & drop.",
+  voiceCorrect:"Hore! Pintar sekali!",voiceWrong:"Coba lagi ya!",voiceChoose:"Pilih hewan yang cocok."
+ },
+ en:{
+  age:"PLAY & LEARN · AGES 2–3",subtitle:"Help our animal friends fill their hungry tummies!",
+  instruction:"Choose a food and give it to the right animal!",lionName:"Leo the Lion",lionNeed:"Loves meat 🍖",
+  monkeyName:"Momo the Monkey",monkeyNeed:"Loves bananas 🍌",rabbitName:"Rara the Rabbit",rabbitNeed:"Loves carrots 🥕",
+  hungry:"I'm hungry!",foodTitle:"🥣 Choose the food",banana:"Banana",carrot:"Carrot",meat:"Meat",dragHint:"Pick me!",
+  start:"Tap a food, then tap an animal.",choose:"Now choose the right animal for",smart:"Great job! {name} is full!",
+  wrong:"Oops, not quite! Try another food.",chooseFood:"Choose a food first, please.",allDone:"Yay! Everyone is full!",
+  winText:"You helped Leo, Momo, and Rara. Amazing work!",again:"Play again",soundOn:"Sound: on",soundOff:"Sound: off",
+  reset:"Restart",hint:"Play with touch, click, or drag & drop.",
+  voiceCorrect:"Hooray! Great job!",voiceWrong:"Try again!",voiceChoose:"Choose the matching animal."
+ }
+};
+let language="id",score=0,selected=null,sound=true;
+const $=id=>document.getElementById(id);
+const animals=[...document.querySelectorAll(".animal")],foods=[...document.querySelectorAll(".food")];
+function t(key){return translations[language][key]||key}
+function say(text){
+ if(!sound||!("speechSynthesis"in window))return;
+ try{speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang=language==="id"?"id-ID":"en-US";utterance.rate=.88;utterance.pitch=1.08;speechSynthesis.speak(utterance)}catch(e){}
+}
+function setToast(text){$("toast").textContent=text}
+function applyLanguage(){
+ document.documentElement.lang=language;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;el.textContent=t(key)});
+ $("soundBtn").querySelector("span").textContent=t(sound?"soundOn":"soundOff");
+ $("langBtn").textContent=language==="id"?"ID / EN":"EN / ID";
+ $("winTitle").textContent=t("allDone");$("winText").textContent=t("winText");$("againBtn").textContent=t("again");
+ $("instruction").textContent=t("instruction");
+ setToast(score===3?t("allDone"):t("start"));
+ animals.forEach(a=>{a.setAttribute("aria-label",t(a.dataset.animal+"Name"));});
+}
+function confetti(){
+ const pieces=["⭐","🌼","💚","✨","🎉"];
+ for(let i=0;i<22;i++){const el=document.createElement("span");el.className="confetti";el.textContent=pieces[i%pieces.length];el.style.left=(Math.random()*100)+"vw";el.style.animationDelay=(Math.random()*.65)+"s";document.body.appendChild(el);setTimeout(()=>el.remove(),2600)}
+}
+function finish(){
+ $("overlay").classList.add("show");say(t("allDone"));confetti();
+}
+function feed(food,animal){
+ if(!food||!animal||animal.classList.contains("done"))return;
+ if(animal.dataset.food!==food.dataset.food){setToast(t("wrong"));say(t("voiceWrong"));animal.classList.remove("selected-target");return}
+ score++;animal.classList.add("done");animal.classList.remove("selected-target");
+ animal.querySelector(".status").textContent=language==="id"?"Nyam nyam! 😋":"Yum yum! 😋";
+ const face=animal.querySelector(".face");face.textContent=animal.dataset.animal==="lion"?"🦁":animal.dataset.animal==="monkey"?"🐵":"🐰";
+ foods.find(f=>f.dataset.food===food.dataset.food).setAttribute("aria-disabled","true");
+ foods.find(f=>f.dataset.food===food.dataset.food).draggable=false;
+ foods.find(f=>f.dataset.food===food.dataset.food).querySelector("small").textContent="✓";
+ $("score").textContent=score;$("bar").style.width=(score/3*100)+"%";
+ document.querySelector('[role="progressbar"]').setAttribute("aria-valuenow",score);
+ const name=animal.querySelector(".name").textContent;
+ setToast(t("smart").replace("{name}",name));say(t("voiceCorrect"));
+ selected=null;foods.forEach(f=>f.classList.remove("selected"));
+ if(score===3){setTimeout(finish,650)}
+}
+foods.forEach(food=>{
+ food.addEventListener("click",()=>{
+  if(food.getAttribute("aria-disabled")==="true")return;
+  selected=food;foods.forEach(f=>f.classList.toggle("selected",f===food));
+  setToast(t("choose")+" "+food.querySelector("b").textContent+".");say(t("voiceChoose"));
+ });
+ food.addEventListener("dragstart",e=>{if(food.getAttribute("aria-disabled")==="true"){e.preventDefault();return}selected=food;e.dataTransfer.setData("text/plain",food.dataset.food)});
+});
+animals.forEach(animal=>{
+ animal.addEventListener("click",()=>{if(selected)feed(selected,animal);else{setToast(t("chooseFood"));say(t("chooseFood"))}});
+ animal.addEventListener("dragover",e=>{e.preventDefault();animal.classList.add("drop-target")});
+ animal.addEventListener("dragleave",()=>animal.classList.remove("drop-target"));
+ animal.addEventListener("drop",e=>{e.preventDefault();animal.classList.remove("drop-target");const key=e.dataTransfer.getData("text/plain");const food=foods.find(f=>f.dataset.food===key);feed(food,animal)});
+});
+function reset(){
+ score=0;selected=null;$("score").textContent="0";$("bar").style.width="0%";$("round").textContent="1 / 3";
+ document.querySelector('[role="progressbar"]').setAttribute("aria-valuenow",0);
+ setToast(t("start"));$("overlay").classList.remove("show");
+ animals.forEach(a=>{a.classList.remove("done","drop-target","selected-target");a.querySelector(".status").textContent=t("hungry")});
+ foods.forEach(f=>{f.removeAttribute("aria-disabled");f.draggable=true;f.classList.remove("selected");f.querySelector("small").textContent=t("dragHint")});
+}
+$("resetBtn").addEventListener("click",reset);$("againBtn").addEventListener("click",reset);
+$("soundBtn").addEventListener("click",()=>{sound=!sound;$("soundBtn").querySelector("span").textContent=t(sound?"soundOn":"soundOff");if(!sound&&"speechSynthesis"in window)speechSynthesis.cancel()});
+$("langBtn").addEventListener("click",()=>{language=language==="id"?"en":"id";applyLanguage();reset()});
+applyLanguage();
+</script>
+</body>
+</html>
